@@ -30,8 +30,8 @@
     <mongodb-helper.version>3.1-SNAPSHOT</mongodb-helper.version>
     <vertxCronTimerVersion>3.0-SNAPSHOT</vertxCronTimerVersion>
     <junitVersion>4.13.2</junitVersion>
-    <explorerVersion>2.6-SNAPSHOT</explorerVersion>
-    <modMongoVersion>4.2-SNAPSHOT</modMongoVersion>
+    <explorerVersion>2.6-develop-pedago-SNAPSHOT</explorerVersion>
+    <modMongoVersion>4.2-develop-pedago-SNAPSHOT</modMongoVersion>
     <modPostgresVersion>2.2-SNAPSHOT</modPostgresVersion>
     <modJsonSchemaValidatorVersion>2.2-SNAPSHOT</modJsonSchemaValidatorVersion>
   </properties>
