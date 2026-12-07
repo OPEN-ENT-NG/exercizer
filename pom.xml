@@ -25,9 +25,9 @@
     </repository>
   </repositories>
   <properties>
-    <entCoreVersion>7.0-SNAPSHOT</entCoreVersion>
-    <entCoreLibsVersion>6.16-SNAPSHOT</entCoreLibsVersion>
-    <mongodb-helper.version>3.1-SNAPSHOT</mongodb-helper.version>
+    <entCoreVersion>7.0-develop-pedago-SNAPSHOT</entCoreVersion>
+    <entCoreLibsVersion>6.16-develop-pedago-SNAPSHOT</entCoreLibsVersion>
+    <mongodb-helper.version>3.1-develop-pedago-SNAPSHOT</mongodb-helper.version>
     <vertxCronTimerVersion>3.0-SNAPSHOT</vertxCronTimerVersion>
     <junitVersion>4.13.2</junitVersion>
     <explorerVersion>2.6-develop-pedago-SNAPSHOT</explorerVersion>
