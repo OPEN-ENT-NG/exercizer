@@ -33,13 +33,14 @@ In the file `/exercizer/deployment/exercizer/conf.json.template` :
 Declare the application :
 <pre>
     {
-	"name": "fr.openent~exercizer~0.4-SNAPSHOT",
+      "name": "fr.openent~exercizer~${exercizerVersion}",
       "config": {
         "main" : "fr.openent.exercizer.Exercizer",
         "port" : 8105,
         "app-name" : "Exercices et évaluations",
     	"app-address" : "/exercizer",
     	"app-icon" : "exercizer-large",
+        "app-type" : "END_USER",
         "sql" : true,
         "mongodb" : false,
         "host": "${host}",
@@ -49,26 +50,21 @@ Declare the application :
         "integration-mode" : "HTTP",
         "app-registry.port" : 8012,
         "mode" : "${mode}",
-		"scheduledNotificationCron" : "0 0 4 * * ?",
         "entcore.port" : 8009
       }
     }
 </pre>
 
+`scheduledNotificationCron` (Quartz expression, default `0 0 4 * * ?`) is optional and can be added to the config to change when scheduled-subject notifications are sent.
 
-Associate an input route with the configuration of the integrated proxy module (`"name": "fr.openent~exercizer~0.4-SNAPSHOT"`) :
-<pre>
-	{
-		"location": "/exercizer",
-		"proxy_pass": "http://localhost:8105"
-	}
-</pre>
+
+There is no route to declare anymore: in the springboard, Traefik sends `/exercizer` to the module, which vertx-service-launcher registers automatically (prefix taken from `path-prefix`, or else from the lowercased `main` class name).
 
 ## Add a grain named 'new_grain'
 
 ### Create folder new_grain
 
-Create folder new_grain in \exercizer\src\main\resources\public\app\components\grain
+Create folder new_grain in `src/main/resources/public/ts/app/components/grain/`
 Create four sub folders in folder new_grain
 
 #### Sub folder directive
@@ -137,11 +133,11 @@ Modification html
 </div>
 ```
 
-#### grainCopyService.ts
+#### GrainCopyService.ts
 
-Modification function
+In `src/main/resources/public/ts/app/services/GrainCopyService.ts`, modify the method
 
-* _createFromGrainScheduled (switch) : specific part between grain-data and grain-copy_data
+* `createFromGrainScheduled` (switch) : specific part between grain-data and grain-copy_data
 
 #### subject-perform-copy-display-current-grain-copy.html
 
