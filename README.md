@@ -17,16 +17,10 @@
 ## Build
 
 <pre>
-		gulp build
-		gradle install
+		./build.sh init clean install
 </pre>
 
-
-## Construction
-
-<pre>
-		gradle copyMod
-</pre>
+The build runs in Docker (npm + gulp frontend, then Maven backend). `init` writes the `.env` and `build.compose.yaml` used by the other commands.
 
 ## Deploy to ent-core
 
