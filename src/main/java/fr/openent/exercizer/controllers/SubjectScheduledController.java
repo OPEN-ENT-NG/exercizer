@@ -587,11 +587,7 @@ public class SubjectScheduledController extends ControllerHelper {
 						final String relativeUri = scheduledSubject.getBoolean("isTrainingMode", false) ? "/dashboard/student?tab=training" : "/dashboard/student";
 						sendNotification(request, notificationName, user, recipientSet, relativeUri, subjectName, scheduledSubject.getString("beginDate"), scheduledSubject.getString("dueDate"), null);
 					}
-
-					String result = event.right().getValue().toString();
-					request.response().putHeader("Content-Length", String.valueOf(result.length()));
-					request.response().write(result);
-					Renders.created(request);
+					renderJson(request, event.right().getValue(), 201);
 					eventHelper.onCreateResource(request, RESOURCE_NAME);
 				} else {
 					renderError(request, new JsonObject().put("error","exercizer.subject.scheduled.error"));
