@@ -59,7 +59,7 @@ export function preloadImage( selector: string ):Promise<{w:number, h:number, vw
                 $("<img>").attr("src", viewport.attr("src"))
                 .on( 'load', function() {
                     //console.log( `loaded : ${this.width} x ${this.height}` );
-                    resolve( {w: this.width, h: this.height, vw: viewport.width(), vh: viewport.height()} );
+                    resolve( {w: (this as HTMLImageElement).width, h: (this as HTMLImageElement).height, vw: viewport.width(), vh: viewport.height()} );
                 });
             } catch(e) {
                 reject( e );

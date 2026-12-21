@@ -89,7 +89,7 @@ export const teacherDashboardSubjectEdit = ng.directive(
                 if (type === "simple") {
                     scope.closeLightbox();
                     // redirect to Casier App: "/rack"
-                    document.location = "/rack";
+                    (document as any).location = "/rack";
                 } else if (type === "generate") {
                   scope.closeLightbox();
                   $location.path("/subject/generate");

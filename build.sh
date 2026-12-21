@@ -78,6 +78,10 @@ test () {
   docker compose run --rm maven mvn $MVN_OPTS test
 }
 
+# Under node >= 12, gulp 3 exits 0 without running 'build' when webpack reports an error:
+# start from a clean view/ and fail if it was not generated.
+# node_modules is removed too: a workspace reused from npm 6 builds keeps graceful-fs 3,
+# which the npm 8 override does not replace without a lockfile.
 buildNode () {
   #try jenkins branch name => then local git branch name => then jenkins params
   echo "[buildNode] Get branch name from jenkins env..."
@@ -105,19 +109,19 @@ buildNode () {
       echo "[buildNode] Use entcore version from package.json ($BRANCH_NAME)"
       case `uname -s` in
         MINGW*)
-          docker compose run --rm -u "$USER_UID:$GROUP_GID" node sh -c "npm install --no-bin-links && npm update entcore && node_modules/gulp/bin/gulp.js build"
+          docker compose run --rm -u "$USER_UID:$GROUP_GID" node sh -c "rm -rf src/main/resources/view node_modules && npm install --no-bin-links && npm update entcore && node_modules/gulp/bin/gulp.js build && test -d src/main/resources/view"
           ;;
         *)
-          docker compose run --rm -u "$USER_UID:$GROUP_GID" node sh -c "npm install && npm update entcore && node_modules/gulp/bin/gulp.js build --springboard=/home/node/$SPRINGBOARD"
+          docker compose run --rm -u "$USER_UID:$GROUP_GID" node sh -c "rm -rf src/main/resources/view node_modules && npm install && npm update entcore && node_modules/gulp/bin/gulp.js build --springboard=/home/node/$SPRINGBOARD && test -d src/main/resources/view"
       esac
   else
       echo "[buildNode] Use entcore tag $BRANCH_NAME"
       case `uname -s` in
         MINGW*)
-          docker compose run --rm -u "$USER_UID:$GROUP_GID" node sh -c "npm install --no-bin-links && npm rm --no-save entcore && npm install --no-save entcore@$BRANCH_NAME && node_modules/gulp/bin/gulp.js build"
+          docker compose run --rm -u "$USER_UID:$GROUP_GID" node sh -c "rm -rf src/main/resources/view node_modules && npm install --no-bin-links && npm rm --no-save entcore && npm install --no-save entcore@$BRANCH_NAME && node_modules/gulp/bin/gulp.js build && test -d src/main/resources/view"
           ;;
         *)
-          docker compose run --rm -u "$USER_UID:$GROUP_GID" node sh -c "npm install && npm rm --no-save entcore && npm install --no-save entcore@$BRANCH_NAME && node_modules/gulp/bin/gulp.js build --springboard=/home/node/$SPRINGBOARD"
+          docker compose run --rm -u "$USER_UID:$GROUP_GID" node sh -c "rm -rf src/main/resources/view node_modules && npm install && npm rm --no-save entcore && npm install --no-save entcore@$BRANCH_NAME && node_modules/gulp/bin/gulp.js build --springboard=/home/node/$SPRINGBOARD && test -d src/main/resources/view"
       esac
   fi
 
